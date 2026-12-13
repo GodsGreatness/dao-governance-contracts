@@ -6,3 +6,9 @@
 *.yml text eol=lf
 *.md text eol=lf
 *.sh text eol=lf
+
+# Classify repository primary language as Solidity on GitHub
+test/** linguist-detectable=false
+scripts/** linguist-detectable=false
+hardhat.config.ts linguist-detectable=false
+tsconfig.json linguist-detectable=false
