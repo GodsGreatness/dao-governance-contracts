@@ -1,0 +1,40 @@
+name: Smart Contracts CI — Compile, Test, Gas & Coverage
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  solidity-ci:
+    name: Solidity 0.8.28 (Hardhat Compile, Tests, Gas & Coverage)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile Solidity contracts
+        run: npm run compile
+
+      - name: Run security & governance test suite
+        run: npm run test
+
+      - name: Generate gas consumption report
+        run: npm run gas
+
+      - name: Run Solidity code coverage
+        run: npm run coverage
+
+      - name: Run end-to-end governance simulation
+        run: npm run simulate
