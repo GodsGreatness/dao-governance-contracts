@@ -8,7 +8,7 @@
 *.sh text eol=lf
 
 # Classify repository primary language as Solidity on GitHub
-test/** linguist-detectable=false
-scripts/** linguist-detectable=false
-hardhat.config.ts linguist-detectable=false
-tsconfig.json linguist-detectable=false
+test/*.ts linguist-detectable=false
+scripts/*.ts linguist-detectable=false
+*.ts linguist-detectable=false
+*.json linguist-detectable=false
